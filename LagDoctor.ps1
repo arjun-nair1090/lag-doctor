@@ -765,7 +765,7 @@ switch ($origin) {
             $explain  = ('Ping jumps by {0} ms when anything else downloads or uploads. In game, that shows up as lag spikes and packet loss whenever another device or app uses the internet.' -f $bloat.Worst)
             $fixes = @('Enable SQM / Smart Queue / Adaptive QoS on the router (set to ~85-90% of your speeds).',
                        'Pause downloads, cloud backups and streams on the network while playing.')
-        } elseif ($spikePct -ge 2) {
+        } elseif ($spikePct -ge 2 -and $spikes -ge 3) {
             $trafficNote = if ($spikesTraffic -ge $spikes / 2) { ' Most spikes happened while this PC itself was downloading/uploading.' } else { '' }
             switch ($spikeOrigin) {
                 'router' {
